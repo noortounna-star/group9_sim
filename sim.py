@@ -98,7 +98,7 @@ def simulate(p: Params, strategy: str, arrivals: pd.DataFrame,
         forecast = seasonal_naive(arrivals["ed_adm"].values.astype(float))
 
     queue = 0                    # ED patients admitted but waiting for a bed
-    rows, snap_pool, snap_occ, snap_queue = [], [], [], []
+    rows, snap_pool, snap_occ, snap_queue, snap_new = [], [], [], [], []
     surg_idx_order = np.arange(N)            # lend lowest-index surgical beds first
 
     for d in range(p.days):
@@ -134,6 +134,7 @@ def simulate(p: Params, strategy: str, arrivals: pd.DataFrame,
         free_s = np.flatnonzero((pool == SURG) & (occ == FREE))
         n_plan = int(arrivals["planned"].iat[d])
         got = free_s[:n_plan]
+        new_today = list(got)
         occ[got] = PT_PLAN
         rem[got] = draw_los(len(got), p, rng)
         cancelled = n_plan - len(got)
@@ -142,6 +143,7 @@ def simulate(p: Params, strategy: str, arrivals: pd.DataFrame,
         demand = queue + int(arrivals["ed_adm"].iat[d])
         free_e = np.flatnonzero((pool == ED) & (occ == FREE))
         got = free_e[:demand]
+        new_today += list(got)
         occ[got] = PT_ED
         rem[got] = draw_los(len(got), p, rng)
         queue = demand - len(got)
@@ -159,10 +161,11 @@ def simulate(p: Params, strategy: str, arrivals: pd.DataFrame,
             above_T=(ed_occ + queue) / ed_cap >= p.threshold))
         if record_beds:
             snap_pool.append(pool.copy()); snap_occ.append(occ.copy()); snap_queue.append(queue)
+            snap_new.append(np.array(new_today, dtype=int))
 
     daily = pd.DataFrame(rows)
     snaps = dict(pool=np.array(snap_pool), occ=np.array(snap_occ),
-                 queue=np.array(snap_queue), base_pool=base_pool) if record_beds else None
+                 queue=np.array(snap_queue), base_pool=base_pool, new=snap_new) if record_beds else None
     return daily, snaps
 
 

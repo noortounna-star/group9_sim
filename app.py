@@ -4,7 +4,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from sim import Params, compare
-from viz import ward_figure
+import streamlit.components.v1 as components
+from hospital_view import build_html
 
 st.set_page_config(page_title="Group 9 · Shared beds simulation", layout="wide")
 st.title("Shared beds: ED vs planned admissions")
@@ -34,27 +35,12 @@ def run(T, T_low, k, max_lent, ed_base, winter, seed):
 table, runs, arrivals = run(T, T_low, k, max_lent, ed_base, winter, seed)
 dates = runs["S0"][0]["date"]
 
-tab_ward, tab_results = st.tabs(["🛏️ Ward view", "📊 Results S0 vs S1 vs S2"])
+tab_ward, tab_results = st.tabs(["🏥 Hospital view", "📊 Results S0 vs S1 vs S2"])
 
 with tab_ward:
-    c1, c2, c3 = st.columns([1, 1, 2])
-    other = c1.radio("Compare S0 with", ["S1", "S2"], horizontal=True,
-                     help="S1 reactive threshold · S2 proactive (uses 7-day forecast)")
-    mode = c2.radio("View", ["Animate a period", "Single day"], horizontal=True)
-    if mode == "Single day":
-        day = c3.select_slider("Day", options=list(range(len(dates))), value=20,
-                               format_func=lambda i: dates.iat[i].strftime("%a %d %b"))
-        fig = ward_figure(runs, ["S0", other], day)
-    else:
-        start = c3.date_input("Start", dates.iat[0].date(), min_value=dates.iat[0].date(),
-                              max_value=dates.iat[-60].date())
-        d0 = int((pd.Timestamp(start) - dates.iat[0]).days)
-        n = st.slider("Days to animate", 7, 60, 30)
-        fig = ward_figure(runs, ["S0", other], d0, d0 + n - 1)
-    st.plotly_chart(fig, use_container_width=True)
-    st.caption("Each square is a bed and each dot a patient. Yellow squares are surgical beds "
-               "lent to the ED by the strategy; red triangles are admitted ED patients waiting "
-               "for a bed (boarding).")
+    st.caption("Floor plan of the virtual hospital. Press Play: discharged patients leave and new "
+               "patients walk to their bed. Switch strategy at the top of the plan.")
+    components.html(build_html(runs, arrivals, threshold=T), height=1500, scrolling=True)
 
 with tab_results:
     st.subheader("Year 2023 — key metrics")

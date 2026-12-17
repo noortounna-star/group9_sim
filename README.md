@@ -11,9 +11,10 @@ streamlit run app.py
 
 ## Files
 - `sim.py`: simulation engine (bed pools, strategies S0, S1, S2, metrics). `python sim.py` prints the comparison table.
-- `viz.py`: ward visual (each bed is a square and each patient a dot; side-by-side wards, animated).
-- `app.py`: Streamlit app with a **Ward view** tab and a **Results** tab.
-- `ward_animation_jan2023.html`: standalone animation (S0 vs S1, Jan–Feb 2023). Opens in any browser.
+- `hospital_view.py`: hospital floor plan (Emergency Department + 24 wards of 32 beds in double rooms); patients walk to their bed each day.
+- `viz.py`: first simple grid visual (kept as back-up).
+- `app.py`: Streamlit app with a **Hospital view** tab and a **Results** tab.
+- `hospital_simulation.html`: standalone floor-plan animation for the whole of 2023 (S0, S1, S2). Opens in any browser.
 
 ## Model (daily loop)
 1. Discharges (length of stay finished).
