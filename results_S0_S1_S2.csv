@@ -1,0 +1,8 @@
+,S0,S1,S2
+ED patient-days without bed (boarding),4042.0,407.0,228.0
+Days with ED patients waiting,79.0,28.0,27.0
+Idle bed-days,40809.0,41118.0,41372.0
+Cancelled planned admissions,133.0,203.0,259.0
+Mean ED occupancy,0.888,0.889,0.885
+Mean surgical occupancy,0.826,0.822,0.823
+Days ED load >= T,237.0,253.0,246.0
