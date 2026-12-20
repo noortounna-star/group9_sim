@@ -1,0 +1,13 @@
+indicator,value
+mean_visits_per_day_2023,11420.3
+mean_visits_per_day_2019,12404.6
+covid_drop_2020_vs_2019_pct,-18.6
+level_2023_vs_2019_pct,-7.9
+lowest_month_2022_2023,Aug
+lowest_month_mean,9879.9
+highest_month_2022_2023,Dec
+highest_month_mean,12848.5
+highest_vs_lowest_month_pct,30.0
+monday_vs_other_days_pct,13.8
+sunday_vs_mean_pct,-8.2
+holiday_vs_same_weekday_pct,-6.5

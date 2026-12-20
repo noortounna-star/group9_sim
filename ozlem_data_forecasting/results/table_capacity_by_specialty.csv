@@ -1,0 +1,9 @@
+area,specialty,beds,stays_per_year,stays_per_day,mean_length_of_stay_days,bed_occupancy_pct
+Île-de-France,Medicine,20084.0,953307.0,2611.8,6.31,85.13
+Île-de-France,Surgery,8395.0,424849.0,1163.97,3.93,56.47
+Île-de-France,Obstetrics,3199.0,226258.0,619.88,3.91,76.67
+Île-de-France,All acute care,31678.0,1604414.0,4395.65,5.34,76.67
+France,Medicine,118728.0,6383079.0,17487.89,5.61,85.47
+France,Surgery,52863.0,2829288.0,7751.47,3.83,58.23
+France,Obstetrics,15836.0,1026638.0,2812.71,3.78,67.44
+France,All acute care,187427.0,10239054.0,28052.2,4.94,76.26

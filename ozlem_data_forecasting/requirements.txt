@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+statsmodels>=0.14   # step 6 only
+prophet>=1.1        # step 6 only
+python-docx>=1.1    # report generation only

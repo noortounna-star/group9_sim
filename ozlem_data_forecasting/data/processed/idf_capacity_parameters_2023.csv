@@ -1,0 +1,15 @@
+parameter,ile_de_france_2023,france_2023,unit,sae_formula
+beds_medicine,20084.0,118728.0,beds,LIT_MED
+beds_surgery,8395.0,52863.0,beds,LIT_CHI
+beds_obstetrics,3199.0,15836.0,beds,LIT_OBS
+beds_acute_total,31678.0,187427.0,beds,LIT_MCO
+length_of_stay_medicine,6.31,5.61,days,JOU_MED / SEJHC_MED
+length_of_stay_surgery,3.93,3.83,days,JOU_CHI / SEJHC_CHI
+occupancy_medicine,85.13,85.47,%,JOU_MED / JLI_MED
+occupancy_surgery,56.47,58.23,%,JOU_CHI / JLI_CHI
+surgical_stays_per_day,1163.97,7751.47,stays/day,SEJHC_CHI / 365
+ed_units,122.0,689.0,units,rows of URGENCES2
+ed_visits_per_day,11544.78,57241.25,visits/day,PASSU / 365
+ed_admission_rate,13.16,18.41,%,"dtMCO / PASSU, reporting units only"
+ed_admission_rate_lower_bound,9.61,14.93,%,"dtMCO / PASSU, all units"
+ed_admissions_per_day,1519.37,10540.83,patients/day,ed_visits_per_day x ed_admission_rate

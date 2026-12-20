@@ -1,0 +1,9 @@
+check,item,result,assessment
+Completeness,Days in series,"2,556 of 2,556",pass
+Completeness,Duplicated dates,0,pass
+Completeness,Départements per day,8-8,pass
+Validity,Missing values,0,pass
+Validity,Zero or negative values,0,pass
+Plausibility,Lowest day,"5,601 on Sun 26 Apr 2020",explained (COVID-19 lockdown)
+Plausibility,Highest day,"16,807 on Mon 03 Feb 2020","explained (Monday, winter epidemic season)"
+Transfer,Max. difference raw sum vs processed,0.00,pass

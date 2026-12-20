@@ -1,0 +1,7 @@
+indicator,value
+MAE_baseline_avg_1to7,550.2
+MAE_regression_avg_1to7,485.5
+error_change_avg_pct,-11.8
+MAPE_regression_h1_pct,3.1
+MAPE_regression_h7_pct,5.2
+interval90_coverage_avg_pct,90.2
